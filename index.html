@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Adil App</title>
+<style>
+:root{--bg:#0a0a0a;--s1:#111;--s2:#1a1a1a;--border:#252525;--green:#00e676;--gg:rgba(0,230,118,0.11);--red:#ff5252;--rg:rgba(255,82,82,0.11);--gold:#ffd740;--yg:rgba(255,215,64,0.11);--blue:#448aff;--bg2:rgba(68,138,255,0.11);--purple:#e040fb;--orange:#ff9100;--og:rgba(255,145,0,0.11);--text:#eee;--muted:#4a4a4a;}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;min-height:100vh;padding-bottom:65px;font-size:14px;}
+/* NAV */
+.bnav{position:fixed;bottom:0;left:0;right:0;z-index:99;background:var(--s1);border-top:1px solid var(--border);display:flex;}
+.nb{flex:1;display:flex;flex-direction:column;align-items:center;padding:8px 2px 6px;cursor:pointer;border:none;background:none;color:var(--muted);gap:2px;transition:color 0.2s;}
+.nb .ic{font-size:1.2rem;}.nb .lb{font-size:0.5rem;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;}
+.nb.on{color:var(--gold);}
+/* PAGES */
+.pg{display:none;padding-bottom:12px;}.pg.on{display:block;}
+/* HEADER */
+.hd{padding:14px 13px 10px;border-bottom:1px solid var(--border);background:var(--s1);position:sticky;top:0;z-index:10;}
+.hd-t{font-size:1rem;font-weight:900;}.hd-s{font-size:0.65rem;color:var(--muted);margin-top:2px;}
+/* DATE NAV */
+.dwnav{display:flex;align-items:center;gap:7px;margin-top:9px;}
+.dwnav button{background:var(--s2);border:1px solid var(--border);color:var(--text);border-radius:7px;padding:5px 11px;font-size:0.73rem;cursor:pointer;}
+.dwnav button:disabled{opacity:0.35;cursor:default;}
+.dw-lbl{font-size:0.72rem;color:var(--gold);font-weight:700;min-width:95px;text-align:center;}
+/* CARDS */
+.card{background:var(--s1);border:1px solid var(--border);border-radius:13px;padding:13px;margin:9px 11px 0;}
+.clbl{font-size:0.54rem;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-bottom:9px;}
+/* STREAK ROW */
+.sr{display:grid;gap:7px;margin:9px 11px 0;}
+.sr2{grid-template-columns:1fr 1fr;}.sr3{grid-template-columns:1fr 1fr 1fr;}
+.sb{background:var(--s1);border:1px solid var(--border);border-radius:11px;padding:11px 5px;text-align:center;}
+.sn{font-size:1.6rem;font-weight:900;line-height:1;}.sl{font-size:0.53rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;margin-top:3px;}
+/* BIG STATUS */
+.bsc{background:var(--s1);border:1px solid var(--border);border-radius:15px;padding:18px 13px;margin:9px 11px 0;display:flex;flex-direction:column;align-items:center;gap:11px;}
+.circ{width:80px;height:80px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2rem;border:3px solid var(--border);transition:all 0.3s;}
+.circ-g{background:var(--gg);border-color:var(--green);}
+.circ-r{background:var(--rg);border-color:var(--red);}
+.circ-y{background:var(--yg);border-color:var(--gold);}
+.ctxt{font-size:0.82rem;font-weight:700;color:var(--muted);text-align:center;}
+.ctxt-g{color:var(--green);}.ctxt-r{color:var(--red);}.ctxt-y{color:var(--gold);}
+/* BUTTONS */
+.r2{display:flex;gap:9px;width:100%;}.r3{display:flex;gap:7px;width:100%;}
+.btn{flex:1;padding:11px 5px;border-radius:10px;border:2px solid var(--border);background:none;font-size:0.75rem;font-weight:700;cursor:pointer;transition:all 0.18s;color:var(--muted);}
+.bg{border-color:var(--green);color:var(--green);background:var(--gg);}
+.br{border-color:var(--red);color:var(--red);background:var(--rg);}
+.by{border-color:var(--gold);color:var(--gold);background:var(--yg);}
+.btn.ag{background:var(--green);color:#000;border-color:var(--green);}
+.btn.ar{background:var(--red);color:#fff;border-color:var(--red);}
+.btn.ay{background:var(--gold);color:#000;border-color:var(--gold);}
+/* REMINDER */
+.rem{background:var(--s1);border:1px solid var(--border);border-left:3px solid var(--blue);border-radius:10px;padding:10px 12px;margin:6px 11px 0;font-size:0.82rem;line-height:1.55;}
+/* NAMAZ ROW */
+.nrow{background:var(--s2);border:1px solid var(--border);border-radius:10px;padding:9px 11px;margin-bottom:5px;display:flex;align-items:center;justify-content:space-between;transition:all 0.2s;}
+.nrow.nd{background:var(--gg);border-color:var(--green);}
+.nrow.nm{background:var(--rg);border-color:var(--red);}
+.nname{font-size:0.82rem;font-weight:700;}.ntime{font-size:0.62rem;color:var(--muted);margin-top:1px;}
+.nrow.nd .nname{color:var(--green);}.nrow.nm .nname{color:var(--red);}
+.tp{display:flex;gap:6px;}
+.tbtn{width:31px;height:31px;border-radius:50%;border:2px solid var(--border);background:none;font-size:0.85rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.2s;color:var(--muted);}
+.tbtn.tg{background:var(--green);border-color:var(--green);color:#000;}
+.tbtn.tr{background:var(--red);border-color:var(--red);color:#fff;}
+/* EXTRA ROW */
+.erow{background:var(--s2);border:1px solid var(--border);border-radius:10px;padding:10px 11px;margin-bottom:5px;display:flex;align-items:center;justify-content:space-between;transition:all 0.2s;}
+.erow.ed{background:var(--gg);border-color:var(--green);}
+.erow.ed .en{color:var(--green);}
+.en{font-size:0.82rem;font-weight:700;}.es{font-size:0.62rem;color:var(--muted);margin-top:1px;}
+.bigtb{width:34px;height:34px;border-radius:50%;border:2px solid var(--border);background:none;font-size:0.95rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.2s;flex-shrink:0;}
+.bigtb.don{background:var(--green);border-color:var(--green);color:#000;}
+/* ALERT MSG */
+.amsg{border-radius:9px;padding:9px 11px;font-size:0.75rem;line-height:1.5;margin:7px 11px 0;display:none;}
+.amsg.show{display:block;}
+.amsg-r{background:var(--rg);border:1px solid var(--red);color:#ff8a80;}
+.amsg-g{background:var(--gg);border:1px solid var(--green);color:var(--green);}
+/* CALENDAR */
+.calw{margin:9px 11px 0;}
+.cal-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px;}
+.cal-mon{font-size:0.76rem;font-weight:800;}
+.cal-btns{display:flex;gap:4px;}
+.cal-btns button{background:var(--s2);border:1px solid var(--border);color:var(--text);border-radius:6px;padding:3px 9px;font-size:0.7rem;cursor:pointer;}
+.ctabs{display:flex;gap:5px;margin-bottom:7px;flex-wrap:wrap;}
+.ctab{padding:4px 9px;border-radius:18px;border:1px solid var(--border);background:none;font-size:0.6rem;color:var(--muted);cursor:pointer;font-weight:700;}
+.ctab.on{background:var(--green);border-color:var(--green);color:#000;}
+.cgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;}
+.cd{aspect-ratio:1;border-radius:6px;background:var(--s2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:0.58rem;color:var(--muted);cursor:pointer;transition:border 0.15s;}
+.cd:hover{border-color:var(--gold);}
+.cd.cg{background:var(--gg);border-color:var(--green);color:var(--green);font-weight:700;}
+.cd.cy{background:var(--yg);border-color:var(--gold);color:var(--gold);font-weight:700;}
+.cd.cr{background:var(--rg);border-color:var(--red);color:var(--red);}
+.cd.ct{outline:2px solid var(--gold);outline-offset:1px;}
+.leg{display:flex;gap:9px;margin-top:6px;flex-wrap:wrap;}
+.li{display:flex;align-items:center;gap:3px;font-size:0.55rem;color:var(--muted);}
+.ld{width:7px;height:7px;border-radius:2px;}
+/* DIET */
+.mbar{margin-bottom:7px;}
+.mbt{display:flex;justify-content:space-between;margin-bottom:3px;}
+.mbn{font-size:0.7rem;font-weight:700;}.mbv{font-size:0.67rem;color:var(--muted);}
+.mbr{height:5px;background:var(--border);border-radius:3px;overflow:hidden;}
+.mbf{height:100%;border-radius:3px;transition:width 0.4s;}
+.si{display:flex;gap:6px;margin-bottom:8px;}
+.sinp{flex:1;background:var(--s2);border:1px solid var(--border);border-radius:9px;padding:9px 11px;color:var(--text);font-size:0.82rem;outline:none;}
+.sinp:focus{border-color:var(--green);}
+.sgo{background:var(--green);color:#000;border:none;border-radius:9px;padding:9px 13px;font-weight:800;cursor:pointer;font-size:0.82rem;}
+.sres{background:var(--s1);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:8px;display:none;}
+.sri{padding:9px 11px;border-bottom:1px solid var(--border);cursor:pointer;}
+.sri:last-child{border-bottom:none;}
+.sri:hover{background:var(--s2);}
+.srn{font-size:0.79rem;font-weight:700;}.srm{font-size:0.62rem;color:var(--muted);margin-top:1px;}
+.fli{background:var(--s1);border:1px solid var(--border);border-radius:9px;padding:8px 10px;margin-bottom:5px;display:flex;align-items:center;gap:8px;}
+.flin{flex:1;}.flina{font-size:0.78rem;font-weight:700;}.flinb{font-size:0.6rem;color:var(--muted);margin-top:1px;}
+.fdel{background:none;border:none;color:var(--muted);font-size:0.95rem;cursor:pointer;padding:3px;}
+.elog{text-align:center;padding:18px;color:var(--muted);font-size:0.78rem;}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px;}
+.chip{background:var(--s2);border:1px solid var(--border);border-radius:18px;padding:4px 10px;font-size:0.67rem;cursor:pointer;color:var(--text);}
+.chip:hover{border-color:var(--green);}
+.qmi{background:var(--s1);border:1px solid var(--border);border-radius:10px;padding:10px 11px;margin-bottom:5px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;}
+.qmi:hover{border-color:var(--green);}
+.qmn{font-size:0.8rem;font-weight:800;}.qms{font-size:0.62rem;color:var(--muted);margin-top:2px;}.qmc{font-size:0.62rem;color:var(--orange);margin-top:2px;}.qmp{font-size:1.2rem;color:var(--green);}
+.slbl{font-size:0.54rem;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin:11px 11px 5px;}
+.errmsg{background:var(--rg);border:1px solid var(--red);border-radius:8px;padding:7px 10px;font-size:0.72rem;color:#ff8a80;margin:0 11px 7px;display:none;}
+.errmsg.show{display:block;}
+/* GYM */
+.gymbig{background:var(--s1);border:1px solid var(--border);border-radius:15px;padding:18px 13px;margin:9px 11px 0;display:flex;flex-direction:column;align-items:center;gap:11px;}
+.wg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;}
+.wc{padding:8px 3px;border-radius:8px;border:1px solid var(--border);background:var(--s2);font-size:0.68rem;font-weight:700;cursor:pointer;text-align:center;color:var(--muted);}
+.wc.on{background:var(--bg2);border-color:var(--blue);color:var(--blue);}
+/* SCORE */
+.scbig{text-align:center;padding:16px 13px 8px;}
+.sccirc{width:115px;height:115px;border-radius:50%;margin:0 auto 9px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:5px solid var(--border);}
+.scpct{font-size:2rem;font-weight:900;line-height:1;}.scear{font-size:0.65rem;margin-top:2px;}
+.scmsg{font-size:0.82rem;font-weight:700;color:var(--muted);}
+.prow{display:flex;align-items:center;justify-content:space-between;padding:8px 11px;background:var(--s2);border:1px solid var(--border);border-radius:9px;margin-bottom:5px;}
+.prow.pd{background:var(--gg);border-color:var(--green);}
+.prow.pm{background:var(--rg);border-color:var(--red);}
+.prow.pp{background:var(--yg);border-color:var(--gold);}
+.prl{display:flex;align-items:center;gap:8px;}.pric{font-size:1rem;}
+.prn{font-size:0.79rem;font-weight:700;}.prs{font-size:0.6rem;color:var(--muted);margin-top:1px;}.prst{font-size:0.95rem;}
+.stc{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:9px;}
+.stcb{background:var(--s1);border:1px solid var(--border);border-radius:10px;padding:10px 9px;text-align:center;}
+.stcv{font-size:1.3rem;font-weight:900;}.stcl{font-size:0.55rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;margin-top:2px;}
+.wkg{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-bottom:11px;}
+.wkd{border-radius:8px;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--s2);border:1px solid var(--border);gap:2px;}
+.wkdl{color:var(--muted);font-size:0.5rem;}.wkdp{font-weight:800;font-size:0.62rem;}
+.wkd.w100{background:var(--gg);border-color:var(--green);}
+.wkd.w75{background:var(--yg);border-color:var(--gold);}
+.wkd.w50{background:var(--og);border-color:var(--orange);}
+.wkd.wlo{background:var(--rg);border-color:var(--red);}
+.mpcg{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;}
+.mpd{aspect-ratio:1;border-radius:6px;background:var(--s2);border:1px solid var(--border);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:0.53rem;color:var(--muted);gap:1px;cursor:pointer;}
+.mpdn{font-size:0.58rem;}.mpdp{font-size:0.52rem;font-weight:800;}
+.mpd.m100{background:var(--gg);border-color:var(--green);}
+.mpd.m75{background:var(--yg);border-color:var(--gold);}
+.mpd.m50{background:var(--og);border-color:var(--orange);}
+.mpd.mlo{background:var(--rg);border-color:var(--red);}
+/* MODAL */
+.mov{position:fixed;inset:0;background:rgba(0,0,0,0.88);z-index:200;display:none;align-items:flex-end;justify-content:center;}
+.mov.show{display:flex;}
+.mbox{background:var(--s1);border-radius:16px 16px 0 0;padding:18px 15px;width:100%;max-width:500px;}
+.mname{font-size:0.92rem;font-weight:900;margin-bottom:2px;}.msub{font-size:0.65rem;color:var(--muted);margin-bottom:12px;}
+.minp{width:100%;background:var(--s2);border:1px solid var(--border);border-radius:9px;padding:10px;color:var(--text);font-size:1rem;outline:none;text-align:center;font-weight:800;margin-bottom:6px;}
+.mnote{font-size:0.65rem;color:var(--muted);text-align:center;margin-bottom:10px;}
+.mprev{background:var(--s2);border-radius:9px;padding:9px;display:grid;grid-template-columns:repeat(5,1fr);gap:3px;margin-bottom:12px;}
+.mpi{text-align:center;}.mpv{font-size:0.78rem;font-weight:800;}.mpl{font-size:0.48rem;color:var(--muted);text-transform:uppercase;}
+.mbtns{display:flex;gap:8px;}
+.mbc{flex:1;background:none;border:1px solid var(--border);color:var(--muted);border-radius:9px;padding:10px;cursor:pointer;font-size:0.85rem;}
+.mba{flex:2;background:var(--green);color:#000;border:none;border-radius:9px;padding:10px;font-weight:900;cursor:pointer;font-size:0.85rem;}
+</style>
+</head>
+<body>
+<div class="pg on" id="pg-d"></div>
+<div class="pg" id="pg-i"></div>
+<div class="pg" id="pg-f"></div>
+<div class="pg" id="pg-g"></div>
+<div class="pg" id="pg-s"></div>
+<nav class="bnav">
+  <button class="nb on" onclick="go('d',this)"><span class="ic">🎯</span><span class="lb">Discipline</span></button>
+  <button class="nb" onclick="go('i',this)"><span class="ic">🕌</span><span class="lb">Ibaadat</span></button>
+  <button class="nb" onclick="go('f',this)"><span class="ic">🍽️</span><span class="lb">Diet</span></button>
+  <button class="nb" onclick="go('g',this)"><span class="ic">🏋️</span><span class="lb">Gym</span></button>
+  <button class="nb" onclick="go('s',this)"><span class="ic">📊</span><span class="lb">Score</span></button>
+</nav>
+<div class="mov" id="mov">
+  <div class="mbox">
+    <div class="mname" id="mname"></div>
+    <div class="msub" id="msub"></div>
+    <input class="minp" type="number" id="mqty" value="1" min="0.1" step="0.5" oninput="upmp()">
+    <div class="mnote" id="mnote"></div>
+    <div class="mprev" id="mprev"></div>
+    <div class="mbtns"><button class="mbc" onclick="closem()">Cancel</button><button class="mba" onclick="addm()">Add Karo</button></div>
+  </div>
+</div>
+<script>
+// ======== STORAGE ========
+var K={d:'ad1',i:'ai1',f:'af1',g:'ag1'};
+function ld(k){try{return JSON.parse(localStorage.getItem(k))||{};}catch(e){return {};}}
+function sv(k,d){localStorage.setItem(k,JSON.stringify(d));}
+
+// ======== DATE UTILS ========
+function fd(dt){return dt.getFullYear()+'-'+p2(dt.getMonth()+1)+'-'+p2(dt.getDate());}
+function p2(n){return String(n).padStart(2,'0');}
+function today(){return fd(new Date());}
+function fromS(s){var a=s.split('-');return new Date(+a[0],+a[1]-1,+a[2]);}
+function addD(s,n){var d=fromS(s);d.setDate(d.getDate()+n);return fd(d);}
+function dispD(s){return fromS(s).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'});}
+function isFuture(s){return s>today();}
+function isPast(s){return s<today();}
+
+// ======== STREAK (lifetime) ========
+// If today marked: count from today backward
+// If today NOT marked: count from yesterday backward (don't break streak)
+function streak(data, fn){
+  var d=new Date(), s=0;
+  if(!fn(data[fd(d)])){d.setDate(d.getDate()-1);}
+  for(var i=0;i<3650;i++){
+    var k=fd(d);
+    if(fn(data[k])){s++;d.setDate(d.getDate()-1);}
+    else break;
+  }
+  return s;
+}
+function cntDays(data,fn){return Object.keys(data).filter(function(k){return fn(data[k]);}).length;}
+
+// ======== PAGE STATE ========
+var vd={d:today(),i:today(),f:today(),g:today()};
+var cm={d:new Date(),i:new Date(),f:new Date(),g:new Date()};
+var ibtab='namaz', pmn=new Date(), selF=null;
+
+function go(pg,btn){
+  document.querySelectorAll('.pg').forEach(function(p){p.classList.remove('on');});
+  document.querySelectorAll('.nb').forEach(function(b){b.classList.remove('on');});
+  document.getElementById('pg-'+pg).classList.add('on');
+  if(btn)btn.classList.add('on');
+  re(pg);
+}
+function re(pg){
+  if(pg==='d')reD();
+  if(pg==='i')reI();
+  if(pg==='f')reF();
+  if(pg==='g')reG();
+  if(pg==='s')reS();
+}
+function chd(pg,n){vd[pg]=addD(vd[pg],n);re(pg);}
+function gtd(pg){vd[pg]=today();re(pg);}
+function chcal(pg,n){cm[pg]=new Date(cm[pg].getFullYear(),cm[pg].getMonth()+n,1);re(pg);}
+
+function dnav(pg){
+  var d=vd[pg], isT=d===today(), fut=isFuture(d);
+  return '<div class="dwnav">'+
+    '<button onclick="chd(\''+pg+'\',-1)">◀</button>'+
+    '<span class="dw-lbl">'+(isT?'Aaj':d)+'</span>'+
+    '<button onclick="chd(\''+pg+'\',1)"'+(isT?' disabled':'')+'>▶</button>'+
+    (isT?'':'<button onclick="gtd(\''+pg+'\')">Aaj</button>')+
+  '</div>';
+}
+
+// ======== DISCIPLINE ========
+var DTIPS=['🎯 Har din ek choti jeet ek badi zindagi banati hai.',
+'🧠 Willpower ek muscle hai — use karo, mazboot hoga.',
+'⏰ Urge aaye to 10 min wait karo. Aksar nikal jaati hai.',
+'🏃 Gym jao, bahar niklo — distraction best tool hai.',
+'💧 Thanda paani piyo — body ko signal do ki tu in charge hai.',
+'📖 Goals yaad karo — kya yeh ek moment goals se zyada important hai?',
+'🌙 Raat mein phone door rakhna — sabse effective habit.',
+'🤝 Khud se promise karo, ek ek din nibhao.'];
+
+function reD(){
+  var d=vd.d, data=ld(K.d), s=data[d];
+  var sk=streak(data,function(v){return v==='green';});
+  var wins=cntDays(data,function(v){return v==='green';});
+  var los=cntDays(data,function(v){return v==='red';});
+  var cc=s==='green'?'circ-g':s==='red'?'circ-r':'';
+  var ci=s==='green'?'🏆':s==='red'?'💔':'🎯';
+  var tc=s==='green'?'ctxt-g':s==='red'?'ctxt-r':'';
+  var msg=s==='green'?'Zabardast! Aaj ka din jeet liya 🏆':s==='red'?'Koi baat nahi — kal naya din. Uth! 💪':'Aaj ka din — apni choice tu decide karta hai 🎯';
+  var h='<div class="hd"><div class="hd-t">🎯 Self Discipline</div><div class="hd-s">'+dispD(d)+'</div>'+dnav('d')+'</div>';
+  h+='<div class="sr sr3"><div class="sb"><div class="sn" style="color:var(--green)">'+sk+'</div><div class="sl">🔥 Streak</div></div><div class="sb"><div class="sn" style="color:var(--gold)">'+wins+'</div><div class="sl">✅ Jeete</div></div><div class="sb"><div class="sn" style="color:var(--red)">'+los+'</div><div class="sl">❌ Haare</div></div></div>';
+  h+='<div class="bsc"><div class="circ '+cc+'">'+ci+'</div><div class="ctxt '+tc+'">'+msg+'</div>';
+  h+='<div class="r2"><button class="btn bg'+(s==='green'?' ag':'')+'" onclick="mkD(\''+d+'\',\'green\')">✅ Jeet Gaya</button><button class="btn br'+(s==='red'?' ar':'')+'" onclick="mkD(\''+d+'\',\'red\')">❌ Haar Gaya</button></div></div>';
+  DTIPS.forEach(function(t){h+='<div class="rem">'+t+'</div>';});
+  h+=calW('d','d');
+  document.getElementById('pg-d').innerHTML=h;
+  calG('d','d');
+}
+function mkD(d,s){var data=ld(K.d);if(data[d]===s)delete data[d];else data[d]=s;sv(K.d,data);reD();}
+
+// ======== IBAADAT ========
+var NZ=['Fajr','Zuhr','Asr','Maghrib','Isha'];
+var NT=['Subah Sawere','Dopahar','Sham se Pehle','Sham ko','Raat ko'];
+var EX=[{id:'tahajjud',n:'Tahajjud',s:'Raat ki namaz — sabse afzal'},{id:'quran',n:'Quran Tilawat',s:'Chahe thori si — har roz padh'},{id:'sadqa',n:'Sadqa',s:'Chahe 1 rupay — dil saaf rehta hai'}];
+
+function reI(){
+  var d=vd.i, data=ld(K.i);
+  var e=data[d]||{n:{},x:{}};
+  var nm=e.n||{}, ex=e.x||{};
+
+  // STREAKS
+  var nsk=streak(data,function(v){return !!(v&&v.n&&NZ.every(function(n){return v.n[n]==='done';}));});
+  var qsk=streak(data,function(v){return !!(v&&v.x&&v.x.quran);});
+  var ssk=streak(data,function(v){return !!(v&&v.x&&v.x.sadqa);});
+
+  var done=NZ.filter(function(n){return nm[n]==='done';}).length;
+  var miss=NZ.filter(function(n){return nm[n]==='missed';}).length;
+  var unmarked=NZ.filter(function(n){return !nm[n];}).length;
+
+  var h='<div class="hd"><div class="hd-t" style="color:var(--green)">☪️ Ibaadat Tracker</div><div class="hd-s">'+dispD(d)+'</div>'+dnav('i')+'</div>';
+  h+='<div class="sr sr3"><div class="sb"><div class="sn" style="color:var(--green)">'+nsk+'</div><div class="sl">🕌 Namaz</div></div><div class="sb"><div class="sn" style="color:var(--gold)">'+qsk+'</div><div class="sl">📖 Quran</div></div><div class="sb"><div class="sn" style="color:var(--blue)">'+ssk+'</div><div class="sl">💝 Sadqa</div></div></div>';
+
+  h+='<div class="card"><div class="clbl">🕌 5 Waqt Namaz</div>';
+  NZ.forEach(function(n,i){
+    var s=nm[n];
+    var rc=s==='done'?'nd':s==='missed'?'nm':'';
+    // Past days: auto-mark unmarked as missed for display
+    var displayRc=rc;
+    if(!rc && isPast(d)) displayRc='nm';
+    h+='<div class="nrow '+displayRc+'"><div><div class="nname">'+n+'</div><div class="ntime">'+NT[i]+'</div></div><div class="tp"><button class="tbtn'+(s==='done'?' tg':'')+'" onclick="mkN(\''+d+'\',\''+n+'\',\'done\')">✅</button><button class="tbtn'+(s==='missed'?' tr':'')+'" onclick="mkN(\''+d+'\',\''+n+'\',\'missed\')">❌</button></div></div>';
+  });
+  h+='</div>';
+
+  // Missed warning - show if any missed
+  if(miss>0){
+    h+='<div class="amsg amsg-r show">⚠️ Adil namaz qaza mat kar — yeh Allah ka haq hai. Abhi padh le!</div>';
+  }
+  // All done
+  if(done===5){
+    h+='<div class="amsg amsg-g show">MashaAllah! Aaj ki sari namazein padh li 🕌</div>';
+  }
+
+  h+='<div class="card" style="margin-top:8px"><div class="clbl">⭐ Extra Ibaadat</div>';
+  EX.forEach(function(ext){
+    var dn=!!(ex[ext.id]);
+    h+='<div class="erow'+(dn?' ed':'')+'"><div><div class="en">'+ext.n+'</div><div class="es">'+ext.s+'</div></div><button class="bigtb'+(dn?' don':'')+'" onclick="mkX(\''+d+'\',\''+ext.id+'\')">'+( dn?'✅':'○')+'</button></div>';
+  });
+  h+='</div>';
+  h+=ibCal(d);
+  document.getElementById('pg-i').innerHTML=h;
+  ibCG(d);
+}
+
+function mkN(d,n,s){
+  var data=ld(K.i);
+  if(!data[d])data[d]={n:{},x:{}};
+  if(!data[d].n)data[d].n={};
+  // Toggle: if same, remove; else set
+  if(data[d].n[n]===s)delete data[d].n[n]; else data[d].n[n]=s;
+  sv(K.i,data);reI();
+}
+function mkX(d,key){
+  var data=ld(K.i);
+  if(!data[d])data[d]={n:{},x:{}};
+  if(!data[d].x)data[d].x={};
+  data[d].x[key]=!data[d].x[key];
+  sv(K.i,data);reI();
+}
+function setIbtab(t){
+  ibtab=t;
+  document.querySelectorAll('.ictab').forEach(function(b){b.classList.toggle('on',b.dataset.t===t);});
+  ibCG(vd.i);
+}
+function ibCal(vD){
+  var cm2=cm.i, ml=cm2.toLocaleDateString('en-GB',{month:'long',year:'numeric'});
+  return '<div class="calw"><div class="cal-top"><span class="cal-mon">'+ml+'</span><div class="cal-btns"><button onclick="chcal(\'i\',-1);reI()">◀</button><button onclick="chcal(\'i\',1);reI()">▶</button></div></div>'+
+    '<div class="ctabs"><button class="ctab ictab on" data-t="namaz" onclick="setIbtab(\'namaz\')">Namaz</button><button class="ctab ictab" data-t="quran" onclick="setIbtab(\'quran\')">Quran</button><button class="ctab ictab" data-t="sadqa" onclick="setIbtab(\'sadqa\')">Sadqa</button><button class="ctab ictab" data-t="tahajjud" onclick="setIbtab(\'tahajjud\')">Tahajjud</button></div>'+
+    '<div class="cgrid" id="ibcg"></div>'+
+    '<div class="leg"><div class="li"><div class="ld" style="background:var(--green)"></div>Mukammal</div><div class="li"><div class="ld" style="background:var(--gold)"></div>Adhoori</div><div class="li"><div class="ld" style="background:var(--red)"></div>Miss/Auto</div></div></div>';
+}
+function ibCG(vD){
+  var el=document.getElementById('ibcg'); if(!el)return;
+  var data=ld(K.i), cm2=cm.i;
+  var yr=cm2.getFullYear(), mo=cm2.getMonth();
+  var days=new Date(yr,mo+1,0).getDate(), ts=today(), h='';
+  for(var i=1;i<=days;i++){
+    var k=yr+'-'+p2(mo+1)+'-'+p2(i);
+    var e=data[k], cls='cd';
+    if(ibtab==='namaz'){
+      if(e&&e.n){
+        var dn=NZ.filter(function(n){return e.n[n]==='done';}).length;
+        var ms=NZ.filter(function(n){return e.n[n]==='missed';}).length;
+        if(dn===5) cls+=' cg';
+        else if(ms>0||dn>0) cls+=' cy';
+        // Past days with no data = red
+        else if(k<ts) cls+=' cr';
+      } else if(k<ts) cls+=' cr'; // auto red for past unmarked
+    } else {
+      var xkey=ibtab;
+      if(e&&e.x&&e.x[xkey]) cls+=' cg';
+      else if(k<ts) cls+=' cr';
+    }
+    if(k===ts||k===vD) cls+=' ct';
+    h+='<div class="'+cls+'" onclick="vd.i=\''+k+'\';reI()">'+i+'</div>';
+  }
+  el.innerHTML=h;
+}
+
+// ======== DIET ========
+var TG={cal:3000,pro:155,carb:370,fat:75,fib:35};
+var FD=[
+  {n:'Anda / Egg',k:'anda egg boiled',u:'anda',p:1,cal:77,pro:6.3,cb:0.6,fat:5.3,fib:0},
+  {n:'Egg White',k:'egg white anda safed',u:'piece',p:1,cal:17,pro:3.6,cb:0.2,fat:0.1,fib:0},
+  {n:'Roti / Chapati',k:'roti chapati wheat gehun',u:'roti',p:1,cal:71,pro:2.7,cb:14.9,fat:0.4,fib:1.9},
+  {n:'Paratha',k:'paratha plain',u:'paratha',p:1,cal:157,pro:3.2,cb:19.8,fat:7.4,fib:1.5},
+  {n:'Brown Bread',k:'brown bread atta',u:'slice',p:1,cal:69,pro:3.6,cb:11.9,fat:1.0,fib:1.9},
+  {n:'White Bread',k:'white bread maida',u:'slice',p:1,cal:79,pro:2.7,cb:14.9,fat:1.0,fib:0.6},
+  {n:'Naan',k:'naan tandoor',u:'naan',p:1,cal:262,pro:8.7,cb:45.4,fat:5.1,fib:1.9},
+  {n:'Rice White Boiled',k:'rice chawal boiled white',u:'100g',p:100,cal:130,pro:2.7,cb:28.1,fat:0.3,fib:0.4},
+  {n:'Brown Rice',k:'brown rice',u:'100g',p:100,cal:111,pro:2.6,cb:23,fat:0.9,fib:1.8},
+  {n:'Biryani Chicken',k:'biryani chicken',u:'plate',p:1,cal:520,pro:22,cb:62,fat:18,fib:2},
+  {n:'Doodh / Whole Milk',k:'doodh milk whole',u:'100ml',p:100,cal:61,pro:3.2,cb:4.8,fat:3.3,fib:0},
+  {n:'Skimmed Milk',k:'skimmed milk low fat',u:'100ml',p:100,cal:35,pro:3.4,cb:4.9,fat:0.1,fib:0},
+  {n:'Dahi / Curd',k:'dahi curd yogurt',u:'100g',p:100,cal:61,pro:3.1,cb:4.7,fat:3.3,fib:0},
+  {n:'Greek Yogurt',k:'greek yogurt thick',u:'100g',p:100,cal:59,pro:10,cb:3.6,fat:0.4,fib:0},
+  {n:'Paneer',k:'paneer cottage cheese',u:'100g',p:100,cal:265,pro:18.3,cb:1.2,fat:20.8,fib:0},
+  {n:'Ghee',k:'ghee clarified desi',u:'tbsp',p:1,cal:112,pro:0,cb:0,fat:12.7,fib:0},
+  {n:'Butter',k:'butter makhan',u:'tbsp',p:1,cal:102,pro:0.1,cb:0,fat:11.5,fib:0},
+  {n:'Chicken Breast Boiled',k:'chicken breast boiled grilled murghi',u:'100g',p:100,cal:165,pro:31,cb:0,fat:3.6,fib:0},
+  {n:'Chicken Curry',k:'chicken curry gravy',u:'100g',p:100,cal:175,pro:18,cb:5,fat:9,fib:0.5},
+  {n:'Chicken Tikka',k:'chicken tikka tandoori',u:'100g',p:100,cal:163,pro:25,cb:4,fat:5,fib:0},
+  {n:'Beef Boiled',k:'beef boiled gosht',u:'100g',p:100,cal:215,pro:26.1,cb:0,fat:12,fib:0},
+  {n:'Mutton / Lamb',k:'mutton lamb gosht bakra',u:'100g',p:100,cal:294,pro:25.6,cb:0,fat:20.9,fib:0},
+  {n:'Rohu Fish',k:'rohu fish machli',u:'100g',p:100,cal:97,pro:16.6,cb:0,fat:3.2,fib:0},
+  {n:'Salmon',k:'salmon fish',u:'100g',p:100,cal:208,pro:20.4,cb:0,fat:13.4,fib:0},
+  {n:'Tuna Canned',k:'tuna fish canned',u:'100g',p:100,cal:116,pro:25.5,cb:0,fat:1,fib:0},
+  {n:'Prawns / Shrimp',k:'prawn shrimp jhinga',u:'100g',p:100,cal:99,pro:20.9,cb:0.2,fat:1.1,fib:0},
+  {n:'Dal Cooked',k:'dal daal lentil cooked',u:'100g',p:100,cal:116,pro:7.6,cb:19.9,fat:0.6,fib:7.3},
+  {n:'Moong Dal',k:'moong dal mung green',u:'100g',p:100,cal:105,pro:7,cb:19.2,fat:0.4,fib:7.6},
+  {n:'Masoor Dal',k:'masoor dal red lentil',u:'100g',p:100,cal:116,pro:9,cb:20.1,fat:0.4,fib:7.9},
+  {n:'Rajma / Kidney Beans',k:'rajma kidney beans red',u:'100g',p:100,cal:127,pro:8.7,cb:22.8,fat:0.5,fib:6.4},
+  {n:'Chole / Chickpeas',k:'chole chickpeas kabuli chana white',u:'100g',p:100,cal:164,pro:8.9,cb:27.4,fat:2.6,fib:7.6},
+  {n:'Kala Chana',k:'kala chana black chickpea dark',u:'100g',p:100,cal:164,pro:8.9,cb:29,fat:2.6,fib:8},
+  {n:'Soybean',k:'soybean soya boiled',u:'100g',p:100,cal:173,pro:16.6,cb:9.9,fat:9,fib:6},
+  {n:'Tofu',k:'tofu soy bean curd',u:'100g',p:100,cal:76,pro:8,cb:1.9,fat:4.8,fib:0.3},
+  {n:'Edamame',k:'edamame soybean young green',u:'100g',p:100,cal:121,pro:11.9,cb:8.9,fat:5.2,fib:5.2},
+  {n:'Aloo / Potato',k:'aloo potato boiled',u:'100g',p:100,cal:87,pro:1.9,cb:20.1,fat:0.1,fib:1.8},
+  {n:'Sweet Potato',k:'sweet potato shakarkandi',u:'100g',p:100,cal:86,pro:1.6,cb:20.1,fat:0.1,fib:3},
+  {n:'Palak / Spinach',k:'palak spinach saag',u:'100g',p:100,cal:23,pro:2.9,cb:3.6,fat:0.4,fib:2.2},
+  {n:'Broccoli',k:'broccoli',u:'100g',p:100,cal:34,pro:2.8,cb:6.6,fat:0.4,fib:2.6},
+  {n:'Kheera / Cucumber',k:'kheera cucumber kakdi',u:'100g',p:100,cal:16,pro:0.7,cb:3.6,fat:0.1,fib:0.5},
+  {n:'Gajar / Carrot',k:'gajar carrot',u:'100g',p:100,cal:41,pro:0.9,cb:9.6,fat:0.2,fib:2.8},
+  {n:'Tamatar / Tomato',k:'tamatar tomato',u:'100g',p:100,cal:18,pro:0.9,cb:3.9,fat:0.2,fib:1.2},
+  {n:'Matar / Green Peas',k:'matar peas green',u:'100g',p:100,cal:81,pro:5.4,cb:14.5,fat:0.4,fib:5.1},
+  {n:'Mushroom',k:'mushroom khumb',u:'100g',p:100,cal:22,pro:3.1,cb:3.3,fat:0.3,fib:1},
+  {n:'Beetroot',k:'beetroot beet chukandar',u:'100g',p:100,cal:43,pro:1.6,cb:9.6,fat:0.2,fib:2.8},
+  {n:'Kela / Banana',k:'kela banana',u:'kela',p:1,cal:89,pro:1.1,cb:22.8,fat:0.3,fib:2.6},
+  {n:'Seb / Apple',k:'seb apple',u:'seb',p:1,cal:72,pro:0.4,cb:19,fat:0.2,fib:3.3},
+  {n:'Aam / Mango',k:'aam mango',u:'100g',p:100,cal:60,pro:0.8,cb:15,fat:0.4,fib:1.6},
+  {n:'Papaya / Papita',k:'papaya papita',u:'100g',p:100,cal:43,pro:0.5,cb:11,fat:0.3,fib:1.7},
+  {n:'Nariyal Pani',k:'nariyal pani coconut water tender',u:'glass',p:1,cal:46,pro:1.7,cb:8.9,fat:0.5,fib:2.6},
+  {n:'Santra / Orange',k:'santra orange narangi',u:'santra',p:1,cal:62,pro:1.2,cb:15.4,fat:0.2,fib:3.1},
+  {n:'Anaar / Pomegranate',k:'anaar pomegranate anar',u:'100g',p:100,cal:83,pro:1.7,cb:18.7,fat:1.2,fib:4},
+  {n:'Kiwi',k:'kiwi kiwifruit',u:'kiwi',p:1,cal:42,pro:0.8,cb:10.1,fat:0.4,fib:2.1},
+  {n:'Lichi / Lychee',k:'lichi lychee litchi',u:'100g',p:100,cal:66,pro:0.8,cb:16.5,fat:0.4,fib:1.3},
+  {n:'Tarbooz / Watermelon',k:'tarbooz watermelon',u:'100g',p:100,cal:30,pro:0.6,cb:7.6,fat:0.2,fib:0.4},
+  {n:'Strawberry',k:'strawberry',u:'100g',p:100,cal:32,pro:0.7,cb:7.7,fat:0.3,fib:2},
+  {n:'Avocado',k:'avocado makhanfal',u:'100g',p:100,cal:160,pro:2,cb:8.5,fat:14.7,fib:6.7},
+  {n:'Dragon Fruit',k:'dragon fruit pitaya',u:'100g',p:100,cal:60,pro:1.2,cb:13,fat:0.4,fib:3},
+  {n:'Amrood / Guava',k:'amrood guava peru',u:'guava',p:1,cal:37,pro:1.4,cb:7.9,fat:0.5,fib:5.4},
+  {n:'Badam / Almond',k:'badam almond',u:'badam',p:1,cal:7,pro:0.25,cb:0.23,fat:0.62,fib:0.13},
+  {n:'Kaju / Cashew',k:'kaju cashew',u:'kaju',p:1,cal:9,pro:0.28,cb:0.52,fat:0.7,fib:0.03},
+  {n:'Akhrot / Walnut',k:'akhrot walnut',u:'piece',p:1,cal:26,pro:0.6,cb:0.5,fat:2.6,fib:0.3},
+  {n:'Mungfali / Peanut',k:'mungfali peanut groundnut',u:'100g',p:100,cal:567,pro:25.8,cb:16.1,fat:49.2,fib:8.5},
+  {n:'Peanut Butter',k:'peanut butter mungfali makhan',u:'tbsp',p:1,cal:94,pro:4,cb:3.1,fat:8,fib:0.9},
+  {n:'Kismis / Raisins',k:'kismis raisin kishmish',u:'100g',p:100,cal:299,pro:3.1,cb:79.2,fat:0.5,fib:3.7},
+  {n:'Khajoor / Date',k:'khajoor date khurma',u:'khajoor',p:1,cal:20,pro:0.2,cb:5.3,fat:0,fib:0.6},
+  {n:'Chia Seeds',k:'chia seeds',u:'tbsp',p:1,cal:58,pro:2,cb:5,fat:3.7,fib:4.1},
+  {n:'Flaxseed / Alsi',k:'flaxseed alsi linseed',u:'tbsp',p:1,cal:55,pro:1.9,cb:3,fat:4.3,fib:2.8},
+  {n:'Oats',k:'oats oatmeal rolled',u:'100g',p:100,cal:389,pro:16.9,cb:66.3,fat:6.9,fib:10.6},
+  {n:'Makhana / Fox Nuts',k:'makhana fox nuts lotus',u:'100g',p:100,cal:347,pro:9.7,cb:76.9,fat:0.1,fib:14.5},
+  {n:'Poha',k:'poha pohe flattened rice',u:'100g',p:100,cal:110,pro:2,cb:23,fat:0.5,fib:0.6},
+  {n:'Besan / Gram Flour',k:'besan gram flour chickpea',u:'100g',p:100,cal:387,pro:22.5,cb:57.8,fat:6.7,fib:10.9},
+  {n:'Shahad / Honey',k:'shahad honey',u:'tbsp',p:1,cal:64,pro:0.1,cb:17.3,fat:0,fib:0},
+  {n:'Sugar / Cheeni',k:'sugar cheeni shakkar',u:'tsp',p:1,cal:16,pro:0,cb:4.2,fat:0,fib:0},
+  {n:'Jaggery / Gud',k:'jaggery gud gur',u:'100g',p:100,cal:383,pro:0.4,cb:98.9,fat:0.1,fib:0},
+  {n:'Dark Chocolate',k:'dark chocolate bitter cocoa',u:'100g',p:100,cal:600,pro:7.8,cb:45.9,fat:43.1,fib:10.9},
+  {n:'Olive Oil',k:'olive oil jaitun',u:'tbsp',p:1,cal:119,pro:0,cb:0,fat:13.5,fib:0},
+  {n:'Coconut Oil',k:'coconut oil nariyal tel',u:'tbsp',p:1,cal:121,pro:0,cb:0,fat:13.5,fib:0},
+  {n:'Mustard Oil',k:'mustard oil sarson tel',u:'tbsp',p:1,cal:124,pro:0,cb:0,fat:14,fib:0},
+  {n:'Whey Protein',k:'whey protein powder supplement',u:'scoop',p:1,cal:120,pro:24,cb:3,fat:1.5,fib:0},
+  {n:'Mass Gainer',k:'mass gainer weight bulking',u:'scoop',p:1,cal:400,pro:20,cb:75,fat:4,fib:2},
+  {n:'Protein Bar',k:'protein bar snack',u:'bar',p:1,cal:200,pro:20,cb:22,fat:7,fib:3},
+  {n:'Idli',k:'idli steamed',u:'idli',p:1,cal:39,pro:2,cb:8.2,fat:0.2,fib:0.5},
+  {n:'Dosa Plain',k:'dosa plain',u:'dosa',p:1,cal:133,pro:4.2,cb:25.1,fat:1.8,fib:1.1},
+  {n:'Dal Makhani',k:'dal makhani black butter',u:'100g',p:100,cal:150,pro:7,cb:15,fat:7,fib:4},
+  {n:'Palak Paneer',k:'palak paneer spinach',u:'100g',p:100,cal:157,pro:8.5,cb:5.5,fat:11.5,fib:2},
+  {n:'Chole Bhature',k:'chole bhature',u:'plate',p:1,cal:680,pro:18,cb:95,fat:24,fib:8},
+  {n:'Rajma Chawal',k:'rajma chawal rice',u:'plate',p:1,cal:420,pro:15,cb:75,fat:6,fib:8},
+  {n:'Chai with Milk',k:'chai tea milk sugar',u:'cup',p:1,cal:50,pro:1.5,cb:6.5,fat:1.8,fib:0},
+  {n:'Black Coffee',k:'black coffee',u:'cup',p:1,cal:2,pro:0.3,cb:0,fat:0,fib:0},
+  {n:'Nimbu Pani',k:'nimbu pani lemon water shikanji',u:'glass',p:1,cal:30,pro:0.4,cb:7,fat:0.1,fib:0.3},
+  {n:'Lassi Sweet',k:'lassi sweet',u:'glass',p:1,cal:160,pro:5.5,cb:27,fat:3.5,fib:0},
+  {n:'Haldi Doodh',k:'haldi doodh turmeric milk golden',u:'glass',p:1,cal:120,pro:5,cb:12,fat:5,fib:0},
+  {n:'Samosa',k:'samosa fried snack',u:'samosa',p:1,cal:262,pro:4.5,cb:32,fat:13,fib:2},
+  {n:'Quinoa',k:'quinoa cooked grain',u:'100g',p:100,cal:120,pro:4.4,cb:21.3,fat:1.9,fib:2.8},
+  {n:'Spirulina',k:'spirulina algae superfood',u:'tsp',p:1,cal:20,pro:4,cb:1.7,fat:0.5,fib:0.3},
+];
+FD.forEach(function(f){f._s=(f.n+' '+f.k).toLowerCase();});
+
+var QMS=[
+  {n:'🌅 Breakfast',s:'2 ande + 2 roti',fi:[{i:0,q:2},{i:2,q:2}]},
+  {n:'🥤 Smoothie',s:'150ml doodh + 2 kele + 4 kaju + 4 badam + 1tbsp PB + honey',fi:[{i:10,q:150},{i:45,q:2},{i:59,q:4},{i:58,q:4},{i:63,q:1},{i:72,q:1}]},
+  {n:'🍱 Lunch',s:'200g rice + 3 ande + 1 roti + 200g dal',fi:[{i:7,q:200},{i:0,q:3},{i:2,q:1},{i:26,q:200}]},
+  {n:'🌙 Dinner',s:'250g chicken + 150g rice + 1 roti',fi:[{i:17,q:250},{i:7,q:150},{i:2,q:1}]},
+];
+
+function totF(foods){
+  return foods.reduce(function(a,f){return{cal:a.cal+(f.cal||0),pro:a.pro+(f.pro||0),cb:a.cb+(f.cb||0),fat:a.fat+(f.fat||0),fib:a.fib+(f.fib||0)};},{cal:0,pro:0,cb:0,fat:0,fib:0});
+}
+function r1(n){return Math.round(n*10)/10;}
+
+function reF(){
+  var d=vd.f, data=ld(K.f);
+  var foods=(data[d]&&data[d].foods)||[];
+  var tot=totF(foods);
+  function pct(v,mx){return Math.min(100,Math.round(v/mx*100));}
+  var h='<div class="hd"><div class="hd-t">🍽️ Diet Tracker</div><div class="hd-s">Goal: 3000kcal · 155g Protein</div>'+dnav('f')+'</div>';
+  var bars=[
+    {lb:'🔥 Calories',c:'var(--orange)',v:Math.round(tot.cal),mx:3000,u:'kcal'},
+    {lb:'💪 Protein',c:'var(--green)',v:r1(tot.pro),mx:155,u:'g'},
+    {lb:'🍚 Carbs',c:'var(--blue)',v:r1(tot.cb),mx:370,u:'g'},
+    {lb:'🥑 Fat',c:'var(--purple)',v:r1(tot.fat),mx:75,u:'g'},
+    {lb:'🌾 Fiber',c:'var(--gold)',v:r1(tot.fib),mx:35,u:'g'},
+  ];
+  h+='<div class="card"><div class="clbl">📊 Daily Progress</div>';
+  bars.forEach(function(b){h+='<div class="mbar"><div class="mbt"><span class="mbn" style="color:'+b.c+'">'+b.lb+'</span><span class="mbv">'+b.v+b.u+' / '+b.mx+b.u+'</span></div><div class="mbr"><div class="mbf" style="width:'+pct(b.v,b.mx)+'%;background:'+b.c+'"></div></div></div>';});
+  h+='</div>';
+  h+='<div class="slbl">🔍 Food Search</div><div style="padding:0 11px">';
+  h+='<div class="si"><input class="sinp" id="fsi" placeholder="kheera, papaya, egg, paneer..." oninput="fs(this.value)" onkeypress="if(event.key===\'Enter\')fs(this.value)"><button class="sgo" onclick="fs(document.getElementById(\'fsi\').value)">🔍</button></div>';
+  h+='<div class="errmsg" id="ferr"></div><div class="sres" id="fsr"></div>';
+  h+='<div class="chips">';
+  ['egg','roti','chicken','paneer','doodh','kela','moong dal','chole','kala chana','oats','peanut','papaya','kiwi','avocado','kheera','pomegranate','lichi','nariyal pani','banana','mango','salmon','tuna','rajma','greek yogurt','whey protein'].forEach(function(c){h+='<div class="chip" onclick="fs(\''+c+'\')">'+c+'</div>';});
+  h+='</div></div>';
+  h+='<div class="slbl">⚡ Quick Meals</div>';
+  QMS.forEach(function(m,mi){
+    var tc=0,tp=0;
+    m.fi.forEach(function(fi){var f=FD[fi.i];if(f){var r=fi.q/f.p;tc+=Math.round(f.cal*r);tp+=r1(f.pro*r);}});
+    h+='<div class="qmi" onclick="addQM('+mi+',\''+d+'\')"><div><div class="qmn">'+m.n+'</div><div class="qms">'+m.s+'</div><div class="qmc">🔥'+tc+' kcal · 💪'+tp+'g protein</div></div><div class="qmp">＋</div></div>';
+  });
+  h+='<div class="slbl">📋 Log — '+dispD(d)+'</div><div style="padding:0 11px" id="flog">';
+  if(!foods.length){h+='<div class="elog">Kuch nahi khaya — search karo ya quick meal daalo!</div>';}
+  else{foods.forEach(function(f,i){h+='<div class="fli"><div class="flin"><div class="flina">'+f.n+' <span style="color:var(--muted);font-size:0.65rem">x '+f.q+' '+f.u+'</span></div><div class="flinb"><span style="color:var(--orange)">🔥'+f.cal+'</span> <span style="color:var(--green)">P:'+f.pro+'g</span> <span style="color:var(--blue)">C:'+f.cb+'g</span> <span style="color:var(--purple)">F:'+f.fat+'g</span></div></div><button class="fdel" onclick="delF(\''+d+'\','+i+')">🗑️</button></div>';});}
+  h+='</div>';
+  h+=calW('f','f');
+  document.getElementById('pg-f').innerHTML=h;
+  calG('f','f');
+}
+function fs(q){
+  var el=document.getElementById('fsr'),er=document.getElementById('ferr');
+  if(!q||!el)return;
+  var ql=q.toLowerCase();
+  var res=FD.filter(function(f){return f._s.indexOf(ql)!==-1;}).slice(0,8);
+  if(!res.length){if(er){er.textContent='"'+q+'" nahi mila — Hindi ya English mein try karo';er.classList.add('show');}el.style.display='none';return;}
+  if(er)er.classList.remove('show');
+  el.style.display='block';
+  el.innerHTML=res.map(function(f){return '<div class="sri" onclick="omF('+FD.indexOf(f)+')"><div class="srn">'+f.n+'</div><div class="srm">Cal:'+f.cal+' P:'+f.pro+'g C:'+f.cb+'g F:'+f.fat+'g (per '+f.u+')</div></div>';}).join('');
+}
+function omF(idx){
+  selF=FD[idx];
+  document.getElementById('mname').textContent=selF.n;
+  document.getElementById('msub').textContent='Per '+selF.u;
+  document.getElementById('mnote').textContent='1 = 1 '+selF.u;
+  document.getElementById('mqty').value=1;
+  upmp();
+  document.getElementById('mov').classList.add('show');
+}
+function upmp(){
+  var q=parseFloat(document.getElementById('mqty').value)||0;
+  var f=selF;if(!f)return;
+  function rr(n){return r1(n*q);}
+  document.getElementById('mprev').innerHTML=
+    '<div class="mpi"><div class="mpv" style="color:var(--orange)">'+Math.round(f.cal*q)+'</div><div class="mpl">kcal</div></div>'+
+    '<div class="mpi"><div class="mpv" style="color:var(--green)">'+rr(f.pro)+'g</div><div class="mpl">protein</div></div>'+
+    '<div class="mpi"><div class="mpv" style="color:var(--blue)">'+rr(f.cb)+'g</div><div class="mpl">carbs</div></div>'+
+    '<div class="mpi"><div class="mpv" style="color:var(--purple)">'+rr(f.fat)+'g</div><div class="mpl">fat</div></div>'+
+    '<div class="mpi"><div class="mpv" style="color:var(--gold)">'+rr(f.fib)+'g</div><div class="mpl">fiber</div></div>';
+}
+function closem(){document.getElementById('mov').classList.remove('show');selF=null;}
+function addm(){
+  var q=parseFloat(document.getElementById('mqty').value);
+  if(!q||q<=0||!selF)return;
+  var f=selF;function rr(n){return r1(n*q);}
+  var d=vd.f,data=ld(K.f);
+  if(!data[d])data[d]={foods:[]};
+  data[d].foods.push({n:f.n,q:q,u:f.u,cal:Math.round(f.cal*q),pro:rr(f.pro),cb:rr(f.cb),fat:rr(f.fat),fib:rr(f.fib),ts:Date.now()});
+  sv(K.f,data);closem();reF();
+}
+function delF(d,idx){var data=ld(K.f);if(data[d]&&data[d].foods)data[d].foods.splice(idx,1);sv(K.f,data);reF();}
+function addQM(mi,d){
+  var m=QMS[mi],data=ld(K.f);
+  if(!data[d])data[d]={foods:[]};
+  m.fi.forEach(function(fi){
+    var f=FD[fi.i];if(!f)return;
+    var ratio=fi.q/f.p;function rr(n){return r1(n*ratio);}
+    data[d].foods.push({n:f.n,q:fi.q,u:f.u,cal:Math.round(f.cal*ratio),pro:rr(f.pro),cb:rr(f.cb),fat:rr(f.fat),fib:rr(f.fib),ts:Date.now()});
+  });
+  sv(K.f,data);reF();
+}
+
+// ======== GYM ========
+var WO=['💪 Chest','🔙 Back','🦵 Legs','💪 Shoulders','💪 Arms','🏃 Cardio','🎯 Abs','🏋️ Full Body'];
+function reG(){
+  var d=vd.g,data=ld(K.g);
+  var e=data[d]||{}, st=e.status||null, wo=e.workouts||[];
+  var sk=streak(data,function(v){return !!(v&&(v.status==='went'||v.status==='rest'));});
+  var tot=cntDays(data,function(v){return !!(v&&v.status==='went');});
+  var now=new Date(),mCnt=(function(){
+    var y=now.getFullYear(),mo=now.getMonth(),days=new Date(y,mo+1,0).getDate(),c=0;
+    for(var i=1;i<=days;i++){var k=y+'-'+p2(mo+1)+'-'+p2(i);if(data[k]&&data[k].status==='went')c++;}
+    return c;
+  })();
+  var cc=st==='went'?'circ-g':st==='skip'?'circ-r':st==='rest'?'circ-y':'';
+  var ci=st==='went'?'💪':st==='skip'?'❌':st==='rest'?'😴':'❓';
+  var tc=st==='went'?'ctxt-g':st==='skip'?'ctxt-r':st==='rest'?'ctxt-y':'';
+  var msg=st==='went'?'MashaAllah! Aaj gym gaye 🔥':st==='skip'?'Kal zaroor jao! Consistency zaroori hai.':st==='rest'?'Rest day — body ko recovery chahiye!':'Aaj ka status mark karo';
+  var h='<div class="hd"><div class="hd-t">🏋️ Gym Tracker</div><div class="hd-s">'+dispD(d)+'</div>'+dnav('g')+'</div>';
+  h+='<div class="sr sr3"><div class="sb"><div class="sn" style="color:var(--green)">'+sk+'</div><div class="sl">🔥 Streak</div></div><div class="sb"><div class="sn" style="color:var(--gold)">'+tot+'</div><div class="sl">💪 Total</div></div><div class="sb"><div class="sn" style="color:var(--blue)">'+mCnt+'</div><div class="sl">📅 Mahine</div></div></div>';
+  h+='<div class="gymbig"><div class="circ '+cc+'">'+ci+'</div><div class="ctxt '+tc+'">'+msg+'</div>';
+  h+='<div class="r3"><button class="btn bg'+(st==='went'?' ag':'')+'" onclick="mkG(\''+d+'\',\'went\')">💪 Gaya</button><button class="btn br'+(st==='skip'?' ar':'')+'" onclick="mkG(\''+d+'\',\'skip\')">❌ Skip</button><button class="btn by'+(st==='rest'?' ay':'')+'" onclick="mkG(\''+d+'\',\'rest\')">😴 Rest</button></div></div>';
+  if(st==='went'){
+    h+='<div class="card" style="margin-top:8px"><div class="clbl">💪 Aaj Kya Kiya?</div><div class="wg">';
+    WO.forEach(function(w){h+='<div class="wc'+(wo.indexOf(w)!==-1?' on':'')+'" onclick="togWO(\''+d+'\',\''+w+'\',this)">'+w+'</div>';});
+    h+='</div></div>';
+  }
+  h+=calW('g','g');
+  document.getElementById('pg-g').innerHTML=h;
+  calG('g','g');
+}
+function mkG(d,s){var data=ld(K.g);if(!data[d])data[d]={};if(data[d].status===s)delete data[d].status;else data[d].status=s;sv(K.g,data);reG();}
+function togWO(d,name,el){var data=ld(K.g);if(!data[d])data[d]={};if(!data[d].workouts)data[d].workouts=[];var idx=data[d].workouts.indexOf(name);if(idx>-1)data[d].workouts.splice(idx,1);else data[d].workouts.push(name);sv(K.g,data);el.classList.toggle('on');}
+
+// ======== SCORE ========
+function dayScore(d){
+  var dd=ld(K.d),ib=ld(K.i),gm=ld(K.g);
+  var e=ib[d]||{n:{},x:{}},nm=e.n||{},ex=e.x||{};
+  var earned=0;
+  NZ.forEach(function(n){if(nm[n]==='done')earned++;});
+  if(ex.quran)earned++;
+  if(ex.sadqa)earned++;
+  if(dd[d]==='green')earned++;
+  var g=gm[d]||{};if(g.status==='went'||g.status==='rest')earned++;
+  return{e:earned,t:9,p:Math.round(earned/9*100)};
+}
+function sc(pct){if(pct===100)return'var(--green)';if(pct>=75)return'var(--gold)';if(pct>=50)return'var(--orange)';if(pct>0)return'var(--red)';return'var(--muted)';}
+function scCls(pct){if(pct===100)return'm100';if(pct>=75)return'm75';if(pct>=50)return'm50';if(pct>0)return'mlo';return'';}
+function wkCls(pct){if(pct===100)return'w100';if(pct>=75)return'w75';if(pct>=50)return'w50';if(pct>0)return'wlo';return'';}
+function avgSc(dates){var s=dates.map(function(d){return dayScore(d).p;}).filter(function(v){return v>0;});return s.length?Math.round(s.reduce(function(a,b){return a+b;},0)/s.length):0;}
+function moDates(y,m){var days=new Date(y,m+1,0).getDate(),a=[];for(var i=1;i<=days;i++)a.push(y+'-'+p2(m+1)+'-'+p2(i));return a;}
+function wkDates(){var now=new Date(),day=now.getDay(),mon=new Date(now);mon.setDate(now.getDate()-(day===0?6:day-1));var a=[];for(var i=0;i<7;i++){var d=new Date(mon);d.setDate(mon.getDate()+i);a.push(fd(d));}return a;}
+
+function reS(){
+  var t=today(),ts=dayScore(t),color=sc(ts.p);
+  var msg=ts.p===100?'🏆 Conqueror! Shaitan ko hara diya!':ts.p>=75?'💪 Zabardast! Thoda aur karo':ts.p>=50?'⚡ Theek hai — aur behtar ho sakte ho':ts.p>0?'😤 Shuru hua — bahut baaki hai':'🎯 Aaj ka din shuru karo!';
+  var wkD=wkDates(), wkAvg=avgSc(wkD);
+  var now=new Date();
+  var mAvg=avgSc(moDates(now.getFullYear(),now.getMonth()));
+  var qM=Math.floor(now.getMonth()/3)*3,qD=[];
+  for(var qm=qM;qm<qM+3;qm++)qD=qD.concat(moDates(now.getFullYear(),qm));
+  var qAvg=avgSc(qD),yD=[];
+  for(var ym=0;ym<12;ym++)yD=yD.concat(moDates(now.getFullYear(),ym));
+  var yAvg=avgSc(yD);
+  var best=0,cur=0,ck=new Date();
+  for(var bi=0;bi<730;bi++){if(dayScore(fd(ck)).p===100){cur++;if(cur>best)best=cur;}else cur=0;ck.setDate(ck.getDate()-1);}
+  var dd=ld(K.d),ib=ld(K.i),gm=ld(K.g);
+  var ibE=ib[t]||{n:{},x:{}},nm=ibE.n||{},ex=ibE.x||{},gmE=gm[t]||{};
+  var nDone=NZ.filter(function(n){return nm[n]==='done';}).length;
+  var DAY=['Mo','Tu','We','Th','Fr','Sa','Su'];
+  var h='<div class="hd"><div class="hd-t">📊 Performance Score</div><div class="hd-s">Tera Roz ka Report Card</div></div>';
+  h+='<div class="scbig"><div class="sccirc" style="border-color:'+color+';background:'+color+'15"><div class="scpct" style="color:'+color+'">'+ts.p+'%</div><div class="scear" style="color:'+color+'">'+ts.e+'/'+ts.t+' tasks</div></div><div class="scmsg">'+msg+'</div></div>';
+  h+='<div class="stc" style="padding:0 11px"><div class="stcb"><div class="stcv" style="color:var(--blue)">'+wkAvg+'%</div><div class="stcl">📅 Is Hafte</div></div><div class="stcb"><div class="stcv" style="color:var(--purple)">'+mAvg+'%</div><div class="stcl">🗓️ Is Mahine</div></div><div class="stcb"><div class="stcv" style="color:var(--orange)">'+qAvg+'%</div><div class="stcl">📊 Quarter</div></div><div class="stcb"><div class="stcv" style="color:var(--gold)">'+yAvg+'%</div><div class="stcl">📆 Is Saal</div></div><div class="stcb" style="grid-column:1/-1"><div class="stcv" style="color:var(--green)">'+best+' din</div><div class="stcl">🔥 100% Longest Streak</div></div></div>';
+  h+='<div class="slbl">✅ Aaj ka Breakdown</div><div style="padding:0 11px">';
+  var nCls=nDone===5?'pd':nDone>0?'pp':'pm';
+  var nSt=nDone===5?'✅':nDone>0?'⚠️':'❌';
+  h+='<div class="prow '+nCls+'"><div class="prl"><div class="pric">🕌</div><div><div class="prn">5 Waqt Namaz</div><div class="prs">'+nDone+'/5 padhi</div></div></div><div class="prst">'+nSt+'</div></div>';
+  h+='<div class="prow '+(ex.quran?'pd':'pm')+'"><div class="prl"><div class="pric">📖</div><div><div class="prn">Quran Tilawat</div><div class="prs">'+(ex.quran?'Padhi':'Nahi padhi')+'</div></div></div><div class="prst">'+(ex.quran?'✅':'❌')+'</div></div>';
+  h+='<div class="prow '+(ex.sadqa?'pd':'pm')+'"><div class="prl"><div class="pric">💝</div><div><div class="prn">Sadqa</div><div class="prs">'+(ex.sadqa?'Diya':'Nahi diya')+'</div></div></div><div class="prst">'+(ex.sadqa?'✅':'❌')+'</div></div>';
+  h+='<div class="prow '+(dd[t]==='green'?'pd':'pm')+'"><div class="prl"><div class="pric">🎯</div><div><div class="prn">Self Discipline</div><div class="prs">'+(dd[t]==='green'?'Jeet gaya':'Haar gaya')+'</div></div></div><div class="prst">'+(dd[t]==='green'?'✅':'❌')+'</div></div>';
+  var gOk=gmE.status==='went'||gmE.status==='rest';
+  h+='<div class="prow '+(gOk?'pd':'pm')+'"><div class="prl"><div class="pric">🏋️</div><div><div class="prn">Gym</div><div class="prs">'+(gmE.status==='went'?'Gaya 💪':gmE.status==='rest'?'Rest day 😴':'Nahi gaya')+'</div></div></div><div class="prst">'+(gOk?'✅':'❌')+'</div></div>';
+  h+='</div>';
+  h+='<div class="slbl">📅 Is Hafte ka Score</div><div style="padding:0 11px"><div class="wkg">';
+  wkD.forEach(function(d,i){
+    var s=dayScore(d),c=sc(s.p),wc=wkCls(s.p),isT=d===t?'ct':'';
+    h+='<div class="wkd '+wc+' '+isT+'"><div class="wkdl">'+DAY[i]+'</div><div class="wkdp" style="color:'+c+'">'+(s.p>0?s.p+'%':'-')+'</div></div>';
+  });
+  h+='</div></div>';
+  var pyr=pmn.getFullYear(),pmo=pmn.getMonth(),pdays=new Date(pyr,pmo+1,0).getDate();
+  var pml=pmn.toLocaleDateString('en-GB',{month:'long',year:'numeric'});
+  h+='<div style="display:flex;align-items:center;justify-content:space-between;padding:11px 11px 5px"><span class="slbl" style="margin:0">📊 Monthly Calendar</span><div style="display:flex;gap:4px"><button onclick="pmn=new Date(pmn.getFullYear(),pmn.getMonth()-1,1);reS()" style="background:var(--s2);border:1px solid var(--border);color:var(--text);border-radius:6px;padding:3px 8px;cursor:pointer;font-size:0.7rem">◀</button><button onclick="pmn=new Date(pmn.getFullYear(),pmn.getMonth()+1,1);reS()" style="background:var(--s2);border:1px solid var(--border);color:var(--text);border-radius:6px;padding:3px 8px;cursor:pointer;font-size:0.7rem">▶</button></div></div>';
+  h+='<div style="text-align:center;font-size:0.72rem;color:var(--gold);font-weight:700;margin-bottom:6px">'+pml+'</div>';
+  h+='<div style="padding:0 11px"><div class="mpcg">';
+  for(var pi=1;pi<=pdays;pi++){
+    var pk=pyr+'-'+p2(pmo+1)+'-'+p2(pi);
+    var ps=dayScore(pk),pc=sc(ps.p),pcls=scCls(ps.p),piT=pk===t?'ct':'';
+    h+='<div class="mpd '+pcls+' '+piT+'"><div class="mpdn">'+pi+'</div><div class="mpdp" style="color:'+(ps.p>0?pc:'var(--muted)')+'">'+(ps.p>0?ps.p+'%':'')+'</div></div>';
+  }
+  h+='</div><div class="leg" style="margin-top:6px"><div class="li"><div class="ld" style="background:var(--green)"></div>100%</div><div class="li"><div class="ld" style="background:var(--gold)"></div>75%+</div><div class="li"><div class="ld" style="background:var(--orange)"></div>50%+</div><div class="li"><div class="ld" style="background:var(--red)"></div>&lt;50%</div></div></div>';
+  document.getElementById('pg-s').innerHTML=h;
+}
+
+// ======== SHARED CALENDAR ========
+function calW(pg,type){
+  var cm2=cm[pg], ml=cm2.toLocaleDateString('en-GB',{month:'long',year:'numeric'});
+  return '<div class="calw"><div class="cal-top"><span class="cal-mon">'+ml+'</span><div class="cal-btns"><button onclick="chcal(\''+pg+'\',-1);re(\''+pg+'\')">◀</button><button onclick="chcal(\''+pg+'\',1);re(\''+pg+'\')">▶</button></div></div><div class="cgrid" id="cal-'+pg+'"></div><div class="leg"><div class="li"><div class="ld" style="background:var(--green)"></div>Done</div><div class="li"><div class="ld" style="background:var(--red)"></div>Miss</div><div class="li"><div class="ld" style="background:var(--gold)"></div>Rest</div></div></div>';
+}
+function calG(pg,type){
+  var el=document.getElementById('cal-'+pg);if(!el)return;
+  var cm2=cm[pg],yr=cm2.getFullYear(),mo=cm2.getMonth();
+  var days=new Date(yr,mo+1,0).getDate(),ts=today(),vD=vd[pg];
+  var data={};
+  if(type==='d')data=ld(K.d);
+  else if(type==='f')data=ld(K.f);
+  else if(type==='g')data=ld(K.g);
+  var h='';
+  for(var i=1;i<=days;i++){
+    var k=yr+'-'+p2(mo+1)+'-'+p2(i);
+    var v=data[k], cls='cd';
+    if(type==='d'){if(v==='green')cls+=' cg';else if(v==='red')cls+=' cr';}
+    else if(type==='f'){if(v&&v.foods&&v.foods.length>0)cls+=' cg';}
+    else if(type==='g'){if(v&&v.status==='went')cls+=' cg';else if(v&&v.status==='skip')cls+=' cr';else if(v&&v.status==='rest')cls+=' cy';}
+    if(k===ts||k===vD)cls+=' ct';
+    h+='<div class="'+cls+'" onclick="vd[\''+pg+'\']=\''+k+'\';re(\''+pg+'\')">'+i+'</div>';
+  }
+  el.innerHTML=h;
+}
+
+// ======== START ========
+re('d');
+</script>
+</body>
+</html>
